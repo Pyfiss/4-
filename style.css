@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: white;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-item .edit-input {
+  display: none;
+}
+
+.task-item.editing .edit-input {
+  display: inline-block;
+}
+
+.task-item.editing .task-title {
+  display: none;
+}
+
+.filter-btn.active {
+  font-weight: bold;
+}

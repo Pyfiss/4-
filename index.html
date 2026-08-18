@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Список задач</title>
+  <!-- встроенные стили ↓↓ -->>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    .task-item.done span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .task-item .edit-input {
+      display: none;
+    }
+    .task-item.editing .edit-input {
+      display: inline;
+    }
+    .task-item.editing .task-title {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Список задач</h1>
+  <!-- счетчики (сколько всего задач, сколько выполнено и сколько ещё нужно сделать)-->>
+  <div>
+    <span>Всего: <span id="totalCount">0</span></span>
+    <span>Выполнено: <span id="doneCount">0</span></span>
+    <span>Активно: <span id="activeCount">0</span></span>
+  </div>
+  <!--пользователь вводит название задачи и нажимает "Добавить" или клавишу Enter.  поле ввода и добавления снизу-->
+  <form id="addForm">
+    <input type="text" id="taskInput" placeholder="Новая задача">
+    <button type="submit">Добавить</button>
+  </form>
+  <!--фильтры и поиск-->
+  <div>
+    <input type="text" id="searchInput" placeholder="Поиск..."><!--следит за вводом текста-->
+    <button class="filter-btn active" data-filter="all">Все</button><!--кнопки фильтров -->
+    <button class="filter-btn" data-filter="active">Активные</button>
+    <button class="filter-btn" data-filter="done">Выполненные</button>
+  </div>
+  <!-- список задач -->
+  <ul id="taskList"></ul>
+  <div id="emptyMsg">Нет задач</div>
+  
+  <script src="app.js">
+
+  </script>
+</body>
+</html>
